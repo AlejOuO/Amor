@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: radial-gradient(circle at 30% 50%, #1a1a2e, #0f0f1e, #050510);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ground {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background: linear-gradient(to bottom, #1a3a1a, #0d2a0d, #051a05);
+            z-index: 1;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to bottom, rgba(26, 58, 26, 0), #1a3a1a);
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to top, #0d2a0d, #2d5a2d, #4a7c2c);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom;
+            animation: grassSway 3s ease-in-out infinite;
+            box-shadow: 0 0 5px rgba(74, 124, 44, 0.3);
+        }
+
+        @keyframes grassSway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .title-container {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 100;
+            animation: titleFadeIn 2s ease;
+            width: 90%;
+        }
+
+        @keyframes titleFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .title {
+            font-size: clamp(2.5em, 10vw, 5.5em);
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700, #ffeb3b, #fff59d, #ffeb3b, #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 235, 59, 0.8)) drop-shadow(0 0 50px rgba(255, 235, 59, 0.5));
+            margin-bottom: 15px;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            color: #a8dadc;
+            font-size: clamp(1em, 4vw, 1.6em);
+            text-shadow: 0 0 15px rgba(168, 218, 220, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .flower {
+            position: fixed;
+            bottom: 0;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 0 20px rgba(255, 235, 59, 0.5));
+        }
+
+        .flower:hover {
+            transform: scale(1.2);
+            z-index: 50;
+            filter: drop-shadow(0 0 35px rgba(255, 235, 59, 0.9));
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 5px;
+            background: linear-gradient(to top, #1a3a1a, #2d5016, #4a7c2c, #5a9216);
+            border-radius: 3px;
+            transform: translateX(-50%) scaleY(0);
+            transform-origin: bottom;
+            animation: stemGrow 1.8s ease-out forwards;
+            box-shadow: inset 1px 0 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(90, 146, 22, 0.3);
+        }
+
+        @keyframes stemGrow {
+            to {
+                transform: translateX(-50%) scaleY(1);
+            }
+        }
+
+        .leaf {
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background: linear-gradient(135deg, #3a6a1a, #4a7c2c, #5a9216, #6ba83d);
+            border-radius: 0 70% 70% 0;
+            opacity: 0;
+            animation: leafAppear 1s ease-out forwards;
+            box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.3), 0 0 10px rgba(90, 146, 22, 0.4);
+        }
+
+        @keyframes leafAppear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .leaf.left {
+            left: -20px;
+            top: 55%;
+            transform: rotate(-40deg);
+        }
+
+        .leaf.right {
+            right: -20px;
+            top: 65%;
+            transform: rotate(40deg) scaleX(-1);
+        }
+
+        .flower-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            opacity: 0;
+            animation: flowerBloom 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes flowerBloom {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0) rotate(-180deg);
+            }
+            70% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.15) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .petal {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .petal-shape {
+            position: absolute;
+            width: 20px;
+            height: 26px;
+            background: radial-gradient(ellipse at 40% 35%, #ffffcc, #ffff99, #fffacd, #f0e68c);
+            border-radius: 50% 50% 50% 50%;
+            top: 50%;
+            left: 50%;
+            box-shadow: 
+                inset -2px -2px 6px rgba(0, 0, 0, 0.05),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+                0 0 12px rgba(255, 255, 200, 0.6),
+                0 2px 5px rgba(0, 0, 0, 0.2);
+            animation: petalFloat 4s ease-in-out infinite;
+        }
+
+        .petal:nth-child(1) .petal-shape {
+            transform: translate(-50%, -50%) translateY(-24px);
+            animation-delay: 0s;
+        }
+
+        .petal:nth-child(2) .petal-shape {
+            transform: translate(-50%, -50%) translate(17px, -17px);
+            animation-delay: 0.1s;
+        }
+
+        .petal:nth-child(3) .petal-shape {
+            transform: translate(-50%, -50%) translateX(24px);
+            animation-delay: 0.2s;
+        }
+
+        .petal:nth-child(4) .petal-shape {
+            transform: translate(-50%, -50%) translate(17px, 17px);
+            animation-delay: 0.3s;
+        }
+
+        .petal:nth-child(5) .petal-shape {
+            transform: translate(-50%, -50%) translateY(24px);
+            animation-delay: 0.4s;
+        }
+
+        .petal:nth-child(6) .petal-shape {
+            transform: translate(-50%, -50%) translate(-17px, 17px);
+            animation-delay: 0.5s;
+        }
+
+        .petal:nth-child(7) .petal-shape {
+            transform: translate(-50%, -50%) translateX(-24px);
+            animation-delay: 0.6s;
+        }
+
+        .petal:nth-child(8) .petal-shape {
+            transform: translate(-50%, -50%) translate(-17px, -17px);
+            animation-delay: 0.7s;
+        }
+
+        .petal:nth-child(9) .petal-shape {
+            transform: translate(-50%, -50%) translate(0, -18px);
+            animation-delay: 0.15s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(10) .petal-shape {
+            transform: translate(-50%, -50%) translate(13px, -13px);
+            animation-delay: 0.25s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(11) .petal-shape {
+            transform: translate(-50%, -50%) translate(18px, 0);
+            animation-delay: 0.35s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(12) .petal-shape {
+            transform: translate(-50%, -50%) translate(13px, 13px);
+            animation-delay: 0.45s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(13) .petal-shape {
+            transform: translate(-50%, -50%) translate(0, 18px);
+            animation-delay: 0.55s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(14) .petal-shape {
+            transform: translate(-50%, -50%) translate(-13px, 13px);
+            animation-delay: 0.65s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(15) .petal-shape {
+            transform: translate(-50%, -50%) translate(-18px, 0);
+            animation-delay: 0.75s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .petal:nth-child(16) .petal-shape {
+            transform: translate(-50%, -50%) translate(-13px, -13px);
+            animation-delay: 0.85s;
+            width: 18px;
+            height: 23px;
+        }
+
+        .center {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 165, 0, 0.9), rgba(255, 140, 0, 0.7));
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                0 0 25px rgba(255, 165, 0, 0.9),
+                0 0 40px rgba(255, 140, 0, 0.7),
+                inset 0 0 20px rgba(255, 200, 0, 0.5);
+            filter: blur(1px);
+            animation: centerPulse 2.5s ease-in-out infinite;
+            z-index: 10;
+        }
+
+
+
+        @keyframes centerPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 
+                    0 0 25px rgba(255, 165, 0, 0.9),
+                    0 0 40px rgba(255, 140, 0, 0.7),
+                    inset 0 0 20px rgba(255, 200, 0, 0.5);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 
+                    0 0 35px rgba(255, 165, 0, 1),
+                    0 0 55px rgba(255, 140, 0, 0.9),
+                    inset 0 0 25px rgba(255, 200, 0, 0.7);
+            }
+        }
+
+        .firefly {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffeb3b, 0 0 25px #ffeb3b;
+            animation: fireflyFloat 12s ease-in-out infinite;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes fireflyFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(var(--fx) * 1vw), calc(var(--fy) * 1vh));
+            }
+        }
+
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 3px #fff;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+            @media (max-width: 768px) {
+            .flower-head {
+                width: 65px;
+                height: 65px;
+            }
+            
+            .petal-shape {
+                width: 23px;
+                height: 28px;
+            }
+            
+            .center {
+                width: 26px;
+                height: 26px;
+            }
+
+            .center-dot:nth-child(1) {
+                width: 7px;
+                height: 7px;
+            }
+
+            .center-dot:nth-child(2),
+            .center-dot:nth-child(3),
+            .center-dot:nth-child(4),
+            .center-dot:nth-child(5) {
+                width: 6px;
+                height: 6px;
+            }
+
+            .center-dot:nth-child(6),
+            .center-dot:nth-child(7),
+            .center-dot:nth-child(8),
+            .center-dot:nth-child(9) {
+                width: 5px;
+                height: 5px;
+            }
+
+            .stem {
+                width: 4px;
+            }
+
+            .leaf {
+                width: 20px;
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ground" id="ground"></div>
+    
+    <div class="title-container">
+        <div class="title">Para Ti</div>
+        <div class="subtitle">Cada flor crece con mi amor por ti 💛</div>
+    </div>
+
+    <div id="flowers-container"></div>
+
+    <script>
+        const flowersContainer = document.getElementById('flowers-container');
+        const ground = document.getElementById('ground');
+
+        // Crear césped
+        for (let i = 0; i < 100; i++) {
+            const grass = document.createElement('div');
+            grass.className = 'grass';
+            grass.style.left = Math.random() * 100 + '%';
+            grass.style.height = (Math.random() * 40 + 15) + 'px';
+            grass.style.animationDelay = Math.random() * 3 + 's';
+            grass.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+            ground.appendChild(grass);
+        }
+
+        // Crear estrellas
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 70 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(star);
+        }
+
+        // Crear flores amarillas
+        const flowerCount = window.innerWidth < 768 ? 10 : 16;
+        
+        for (let i = 0; i < flowerCount; i++) {
+            setTimeout(() => {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.style.left = (Math.random() * 85 + 7) + '%';
+                
+                const stemHeight = Math.random() * 80 + 100;
+                const stem = document.createElement('div');
+                stem.className = 'stem';
+                stem.style.height = stemHeight + 'px';
+                stem.style.animationDelay = (i * 0.2) + 's';
+                
+                const leafLeft = document.createElement('div');
+                leafLeft.className = 'leaf left';
+                leafLeft.style.animationDelay = (i * 0.2 + 1) + 's';
+                stem.appendChild(leafLeft);
+                
+                const leafRight = document.createElement('div');
+                leafRight.className = 'leaf right';
+                leafRight.style.animationDelay = (i * 0.2 + 1.2) + 's';
+                stem.appendChild(leafRight);
+                
+                const flowerHead = document.createElement('div');
+                flowerHead.className = 'flower-head';
+                flowerHead.style.animationDelay = (i * 0.2 + 1.5) + 's';
+                
+                // Crear 16 pétalos (2 capas)
+                for (let j = 0; j < 16; j++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    
+                    const petalShape = document.createElement('div');
+                    petalShape.className = 'petal-shape';
+                    
+                    petal.appendChild(petalShape);
+                    flowerHead.appendChild(petal);
+                }
+                
+                // Crear centro con bolitas
+                const center = document.createElement('div');
+                center.className = 'center';
+                
+                // Crear 9 bolitas naranjas
+                for (let k = 0; k < 9; k++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'center-dot';
+                    center.appendChild(dot);
+                }
+                
+                flowerHead.appendChild(center);
+                
+                stem.appendChild(flowerHead);
+                flower.appendChild(stem);
+                flowersContainer.appendChild(flower);
+                
+                // Efecto al hacer clic
+                flower.addEventListener('click', function(e) {
+                    createMagicParticles(e.pageX, e.pageY);
+                });
+            }, i * 250);
+        }
+
+        // Crear luciérnagas
+        function createFirefly() {
+            const firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            firefly.style.left = Math.random() * 100 + '%';
+            firefly.style.top = (Math.random() * 60 + 20) + '%';
+            firefly.style.setProperty('--fx', (Math.random() - 0.5) * 100);
+            firefly.style.setProperty('--fy', (Math.random() - 0.5) * 80);
+            firefly.style.animationDuration = (8 + Math.random() * 6) + 's';
+            firefly.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(firefly);
+            
+            setTimeout(() => firefly.remove(), 18000);
+        }
+
+        setInterval(createFirefly, 1200);
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFirefly, i * 400);
+        }
+
+        // Partículas mágicas al hacer clic
+        function createMagicParticles(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = (Math.random() * 6 + 4) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `hsl(${Math.random() * 60 + 45}, 100%, 60%)`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.boxShadow = '0 0 15px currentColor';
+                particle.style.zIndex = '200';
+                document.body.appendChild(particle);
+
+                const angle = (Math.random() * Math.PI * 2);
+                const velocity = 3 + Math.random() * 4;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                let posX = 0, posY = 0, opacity = 1;
+                const animate = () => {
+                    posX += vx;
+                    posY += vy + 0.15;
+                    opacity -= 0.015;
+
+                    particle.style.transform = `translate(${posX}px, ${posY}px)`;
+                    particle.style.opacity = opacity;
+
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                animate();
+            }
+        }
+    </script>
+</body>
+</html>
